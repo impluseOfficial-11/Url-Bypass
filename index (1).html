@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>DUOX Tools Pro — URL-DUOX</title>
+<meta name="description" content="Dashboard tools DUOX PRO: resolver shortlink (rantai redirect, skor risiko), downloader TikTok tanpa watermark, YouTube thumbnail, pembersih link pelacakan, dan generator QR." />
+<meta name="theme-color" content="#fbf6e9" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23ffe66d' stroke='%231d1b19' stroke-width='5'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='cursive' font-weight='bold'%3EDX%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet" />
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3" /></filter>
+    <filter id="rough-pencil"><feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="1" seed="2" result="t" /><feDisplacementMap in="SourceGraphic" in2="t" scale="1.2" /></filter>
+  </defs>
+</svg>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="paper-bg" aria-hidden="true"></div>
+
+<!-- dekorasi doodle -->
+<div class="doodles" aria-hidden="true">
+  <svg class="dd dd1" viewBox="0 0 40 40"><path d="M20 6 L23 17 L34 20 L23 23 L20 34 L17 23 L6 20 L17 17 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <svg class="dd dd2" viewBox="0 0 60 30"><path d="M4 22 Q 20 4 34 14 T 58 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 4 L58 10 L50 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <svg class="dd dd3" viewBox="0 0 40 40"><path d="M32 8 A 14 14 0 1 0 32 32 A 11 11 0 1 1 32 8 Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+  <svg class="dd dd4" viewBox="0 0 44 44"><circle cx="22" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 2 V 42" stroke="currentColor" stroke-width="2.2"/><path d="M2 22 H 42" stroke="currentColor" stroke-width="2.2"/></svg>
+</div>
+
+<!-- pensil loading -->
+<div class="pencil" id="pencil" aria-hidden="true">
+  <svg viewBox="0 0 36 36" width="36" height="36">
+    <path d="M4 32 L8 22 L26 4 L32 10 L14 28 Z" fill="#ffe66d" stroke="#1d1b19" stroke-width="2"/>
+    <path d="M4 32 L8 22 L14 28 Z" fill="#fbf6e9" stroke="#1d1b19" stroke-width="2"/>
+  </svg>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="layout">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Menu alat">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">DX</span>
+      <span class="brand-name">URL-DUOX</span>
+      <span class="badge-pro">PRO</span>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <a class="nav-link" href="#/home" data-route="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 M6 10 V20 H18 V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" href="#/resolver" data-route="resolver">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 A 5 5 0 1 0 6.5 9.5 M9 15 L4 20 M4 20 L4 15 M4 20 L9 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Cek Link</span>
+      </a>
+      <a class="nav-link" href="#/tiktok" data-route="tiktok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 C 9 8 8 10 5 10 M5 10 H 8 C 12 10 12 12 12 14 M12 14 V 13 C 13 17 15 18 18 18 M18 18 C 16 19 14 19 12 17 M9 3 V 14 C 9 17 7 20 4 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>TikTok DL</span>
+      </a>
+      <a class="nav-link" href="#/youtube" data-route="youtube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 9.5 L15 12.5 L10 15.5 Z" fill="currentColor"/></svg>
+        <span>YT Thumbnail</span>
+      </a>
+      <a class="nav-link" href="#/clean" data-route="clean">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L12 12 M14 10 L20 4 M12 12 L10 14 M14 10 L16 8 M10 14 C 7 17 6 17 4 18 M4 18 C 3 20 4 21 6 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Bersihin Link</span>
+      </a>
+      <a class="nav-link" href="#/qr" data-route="qr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14 H17 V17 M20 14 V17 H17 M14 20 H20" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <span>QR Code</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="mini-header">author : SETH QUERY<br>&gt; DUOX TEAM</div>
+      <p>Semua proses jalan di browser-mu.<br>Tanpa server, tanpa data pribadi.</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 H20 M4 12 H20 M4 17 H20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <div class="titles">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub" class="meta">Kotak serbagam DUOX</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">◐</button>
+    </header>
+
+    <!-- ---------- VIEW: HOME ---------- -->
+    <section class="view" id="view-home">
+      <header id="duox-header" class="duox-header" aria-label="Informasi pembuat"></header>
+
+      <section class="hero card">
+        <h2 class="hero-title"><span class="hl" id="heroTitle">URL-DUOX</span></h2>
+        <p class="scribble-underline hero-tag">Lihat ke mana link pendek membawamu — sebelum kamu klik.</p>
+        <div class="hero-quick">
+          <button class="chip" data-go="resolver">🔗 Cek link pendek</button>
+          <button class="chip" data-go="tiktok">🎵 Unduh TikTok</button>
+          <button class="chip" data-go="youtube">▶️ Ambil thumbnail YT</button>
+          <button class="chip" data-go="clean">🧹 Bersihin link</button>
+          <button class="chip" data-go="qr">🔳 Bikin QR</button>
+        </div>
+      </section>
+
+      <section class="stats" id="statsBox">
+        <div class="stat card">
+          <div class="stat-icon">🔗</div>
+          <div class="stat-info"><strong id="statResolve">0</strong><span>link dicek</span></div>
+        </div>
+        <div class="stat card">
+          <div class="stat-icon">🎵</div>
+          <div class="stat-info"><strong id="statTiktok">0</strong><span>video TikTok</span></div>
+        </div>
+        <div class="stat card">
+          <div class="stat-icon">▶️</div>
+          <div class="stat-info"><strong id="statYt">0</strong><span>thumbnail YT</span></div>
+        </div>
+        <div class="stat card">
+          <div class="stat-icon">🔳</div>
+          <div class="stat-info"><strong id="statQr">0</strong><span>QR dibuat</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>Aktivitas terakhir</h3><button class="btn ghost small" id="clearActivity" type="button">Kosongkan</button></div>
+        <div id="activityBox" aria-live="polite"></div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Kenapa URL-DUOX?</h2>
+        <div class="features">
+          <div class="card feature reveal"><h3>Rantai terlihat</h3><p>Setiap lompatan redirect digambar satu per satu, lengkap dengan kode status, waktu, dan servernya.</p></div>
+          <div class="card feature reveal"><h3>Skor risiko</h3><p>Heuristik cepat: TLD aneh, punycode, IP langsung, nama merek palsu, rantai panjang, dan lainnya.</p></div>
+          <div class="card feature reveal"><h3>Unduh tanpa repot</h3><p>TikTok tanpa watermark, MP3, foto slideshow, sampai thumbnail YouTube dalam resolusi penuh.</p></div>
+          <div class="card feature reveal"><h3>Privasi dulu</h3><p>Semua logika jalan di browser-mu. Riwayat dan statistik cuma tersimpan lokal, bisa dihapus kapan saja.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ---------- VIEW: RESOLVER ---------- -->
+    <section class="view" id="view-resolver" hidden>
+      <div class="card">
+        <h2>Tempel link pendeknya</h2>
+        <form class="form-row" id="resolveForm" novalidate>
+          <label for="resolveInput" class="sr-only">URL</label>
+          <input id="resolveInput" class="url-input" type="text" inputmode="url" autocomplete="off" placeholder="contoh: bit.ly/abc123, s.id/xyz, is.gd/abc" />
+          <button class="btn" type="submit">Cek!</button>
+        </form>
+        <p class="chips-meta">
+          <button class="chip ghost" type="button" data-fill="is.gd/AG3Hwv">coba: is.gd/AG3Hwv</button>
+          <button class="chip ghost" type="button" data-fill="httpbin.org/redirect/3">coba: httpbin.org/redirect/3</button>
+        </p>
+        <p class="meta">Kami hanya mengikuti redirect yang memang dikirim server (HTTP 3xx). Tidak ada captcha atau gerbang iklan yang dilewati.</p>
+      </div>
+
+      <div id="resolveStatus" aria-live="polite">
+        <div class="empty-state card">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 40 H60 M60 40 L46 26 M60 40 L46 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="18" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          <p>Belum ada pemeriksaan.<br>Tempel link pendek di atas, tulis rantainya digambar di sini.</p>
+        </div>
+      </div>
+
+      <section id="history-section" aria-live="polite"></section>
+    </section>
+
+    <!-- ---------- VIEW: TIKTOK ---------- -->
+    <section class="view" id="view-tiktok" hidden>
+      <div class="card">
+        <h2>Unduh video TikTok</h2>
+        <form class="form-row" id="tiktokForm" novalidate>
+          <label for="ttInput" class="sr-only">URL TikTok</label>
+          <input id="ttInput" class="url-input" type="text" inputmode="url" autocomplete="off" placeholder="tempel link TikTok: vt.tiktok.com/… / vm.tiktok.com/… / tiktok.com/@user/video/…" />
+          <button class="btn" type="submit">Unduh!</button>
+        </form>
+        <p class="meta">Video tanpa watermark, MP3, sampul, sampai foto slideshow. Link ketikan-share (vt/vm) juga bisa.</p>
+      </div>
+      <div id="tiktokStatus" aria-live="polite">
+        <div class="empty-state card">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 20 V62 H66 V20" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 34 H66 M24 12 V26 M56 12 V26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M38 40 L52 48 L38 56 Z" fill="currentColor"/></svg>
+          <p>Belum ada video.<br>Tempel link TikTok di atas untuk mulai mengunduh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- VIEW: YOUTUBE THUMBNAIL ---------- -->
+    <section class="view" id="view-youtube" hidden>
+      <div class="card">
+        <h2>Ambil thumbnail YouTube</h2>
+        <form class="form-row" id="ytForm" novalidate>
+          <label for="ytInput" class="sr-only">URL YouTube</label>
+          <input id="ytInput" class="url-input" type="text" inputmode="url" autocomplete="off" placeholder="contoh: youtu.be/xxxx atau youtube.com/watch?v=xxxx (termasuk Shorts)" />
+          <button class="btn" type="submit">Ambil!</button>
+        </form>
+        <p class="chips-meta">
+          <button class="chip ghost" type="button" data-fill-yt="https://www.youtube.com/watch?v=dQw4w9WgXcQ">coba: Rick Astley</button>
+        </p>
+        <p class="meta">Thumbnail diambil langsung dari server gambar YouTube — tanpa API key, tanpa login, semua resolusi.</p>
+      </div>
+      <div id="ytStatus" aria-live="polite">
+        <div class="empty-state card">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="18" width="64" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 30 L50 40 L34 50 Z" fill="currentColor"/><path d="M12 70 H68" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/></svg>
+          <p>Belum ada thumbnail.<br>Tempel link YouTube di atas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- VIEW: CLEANER ---------- -->
+    <section class="view" id="view-clean" hidden>
+      <div class="card">
+        <h2>Bersihin link dari pelacak</h2>
+        <form class="form-row" id="cleanForm" novalidate>
+          <label for="cleanInput" class="sr-only">URL</label>
+          <input id="cleanInput" class="url-input" type="text" inputmode="url" autocomplete="off" placeholder="contoh: situs.com/artikel?id=7&utm_source=ig&fbclid=…" />
+          <button class="btn" type="submit">Bersihin!</button>
+        </form>
+        <p class="chips-meta">
+          <button class="chip ghost" type="button" data-fill-clean="https://contoh.com/artikel?id=7&utm_source=ig&fbclid=Ab12&token=xyz">coba: contoh link penuh pelacak</button>
+        </p>
+        <p class="meta">Buang parameter pelacakan (utm_*, fbclid, gclid, dll.) tanpa merusak parameter penting lainnya. Jalan 100% di browser-mu.</p>
+      </div>
+      <div id="cleanStatus" aria-live="polite">
+        <div class="empty-state card">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 24 L56 24 L52 68 H24 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 24 H64 M32 24 L34 12 H46 L48 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 38 V56 M46 38 V56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <p>Belum ada yang dibersihkan.<br>Tempel link penuh pelacak di atas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- VIEW: QR ---------- -->
+    <section class="view" id="view-qr" hidden>
+      <div class="card">
+        <h2>Bikin QR Code</h2>
+        <form class="form-row" id="qrForm" novalidate>
+          <label for="qrInput" class="sr-only">Teks atau URL</label>
+          <input id="qrInput" class="url-input" type="text" inputmode="url" autocomplete="off" placeholder="tempel teks / URL apa pun…" />
+          <select id="qrSize" class="url-input" aria-label="Ukuran QR">
+            <option value="220">220 px</option>
+            <option value="300" selected>300 px</option>
+            <option value="420">420 px</option>
+            <option value="600">600 px</option>
+          </select>
+          <button class="btn" type="submit">Bikin!</button>
+        </form>
+        <p class="meta">QR dibuat lewat layanan api.qrserver.com. Cocok buat link bersih hasil tab "Bersihin Link".</p>
+      </div>
+      <div id="qrStatus" aria-live="polite">
+        <div class="empty-state card">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="10" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"/><rect x="48" y="10" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"/><rect x="10" y="48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M48 48 H58 V58 M70 48 V58 H58 M48 70 H70" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+          <p>Belum ada QR.<br>Tulis teks atau URL di atas.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="meta">URL-DUOX • DUOX TEAM — author : SETH QUERY</p>
+    </footer>
+  </main>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/resolver.js"></script>
+<script src="js/tiktok.js"></script>
+<script src="js/youtube.js"></script>
+<script src="js/cleaner.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
